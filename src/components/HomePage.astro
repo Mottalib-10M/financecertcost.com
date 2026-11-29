@@ -103,7 +103,7 @@ const doors = [
 const groups = GROUPS_ORDER.map((g) => ({ g, pages: PAGES.filter((p) => p.group === g) })).filter((x) => x.pages.length);
 ---
 <PageLayout title="Finance Certification Cost 2026: CPA, CFA®, CFP® and More" description="Finance certification cost in 2026: CPA, CFA®, CFP®, EA, CIA and FRM® official fees, the retakes published pass rates make likely, your prep and dues, compared." lang={lang} jsonLd={jsonLd} faqs={faqs.map((f, i) => ({ ...f, open: i < 2 }))}>
-  <header class="mb-2">
+  <header slot="bandeau">
     <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl">Finance certification cost: the exam fees you will really pay, retakes included</h1>
     <p class="mt-2 text-base text-navy-700 sm:text-lg">Finance certification cost, in official exam fees for six US credentials, runs from {m(cpaFirst)} for the CPA (licensed accountant) to {m(fl.cfa[0])} for the three CFA® exams (investment analyst) if you pass every exam the first time. With the usual retakes, the CFA® comes to about {m(cfaE.exams)}. Nothing you type is sent.</p>
     <p class="mt-1 text-xs text-navy-600">Independent site: not run by, or affiliated with, any body that sets these exams or charges these fees.</p>

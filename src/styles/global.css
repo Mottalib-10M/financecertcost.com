@@ -129,29 +129,30 @@ html, body { overflow-x: clip; }
 header nav[aria-label] { background: #0A3161; border-bottom: 5px solid #B31942; }
 header nav[aria-label] > div:first-child, header nav[aria-label] > div:first-child a, header nav[aria-label] > div:first-child button, header nav[aria-label] > div:first-child span { color: #FFFFFF; }
 header nav[aria-label] > div:first-child a:hover, header nav[aria-label] .nav-dropdown-trigger:hover { background: rgba(255,255,255,.14); }
-header nav[aria-label] .nav-dropdown-panel, header nav[aria-label] .nav-dropdown-panel * { color: #0F172A; }
+/* panneau blanc : libellés sombres (la règle blanche de la barre, plus précise, les rendait blanc sur blanc) */
+header nav[aria-label] > div:first-child .nav-dropdown-panel, header nav[aria-label] > div:first-child .nav-dropdown-panel :is(a, span, p, li, div) { color: #0F172A; }
+header nav[aria-label] > div:first-child .nav-dropdown-panel a:hover { background: #F0F3F6; }
 header nav[aria-label] .nav-dropdown-panel { background: #FFFFFF; }
 #mobile-menu { background: #FFFFFF; }
 #mobile-menu, #mobile-menu a, #mobile-menu span, #mobile-menu button { color: #0F172A; }
 header nav[aria-label] img { background: #FFFFFF; border-radius: 7px; padding: 2px; }
-main > div.max-w-6xl > header:has(h1) { background: #0A3161; box-shadow: 0 0 0 100vmax #0A3161; clip-path: inset(0 -100vmax); padding-top: 0; padding-bottom: 1.4rem; margin-bottom: 0; border: 0; }
-/* bandeau en tête de page (sans fil d'Ariane) : il couvre aussi la marge haute du conteneur, pas de bande blanche sous l'en-tête */
-main > div.max-w-6xl:first-child > header:has(h1):first-child { clip-path: inset(-1.25rem -100vmax 0 -100vmax); }
-:is(main > div.max-w-6xl > header:has(h1)), :is(main > div.max-w-6xl > header:has(h1)) :not(svg, svg *) { color: #FFFFFF; border-color: rgba(255,255,255,.35); }
-:is(main > div.max-w-6xl > header:has(h1)) a { text-decoration: underline; text-decoration-color: #B31942; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-:is(main > div.max-w-6xl > header:has(h1)) h1 { letter-spacing: -0.02em; }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,li,div,span)[class*="bg-"]:not(h1) { background: rgba(255,255,255,.12); }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,button)[class*="bg-"] { background: #B31942; color: #FFFFFF; border-color: #B31942; text-decoration: none; }
+/* Bandeau unique ([data-bandeau], BaseLayout) : fil d'Ariane et titre dans le même conteneur peint, sur toutes les pages. */
+main [data-bandeau] { background: #0A3161; }
+:is(main [data-bandeau]), :is(main [data-bandeau]) :not(svg, svg *) { color: #FFFFFF; border-color: rgba(255,255,255,.35); }
+:is(main [data-bandeau]) a { text-decoration: underline; text-decoration-color: #B31942; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+:is(main [data-bandeau]) h1 { letter-spacing: -0.02em; }
+:is(main [data-bandeau]) :is(a,li,div,span)[class*="bg-"]:not(h1) { background: rgba(255,255,255,.12); }
+:is(main [data-bandeau]) :is(a,button)[class*="bg-"] { background: #B31942; color: #FFFFFF; border-color: #B31942; text-decoration: none; }
 main astro-island > div[class*="rounded"]:first-child { background: #FFFFFF; border-top: 6px solid #B31942; }
 main > div.max-w-6xl > :is(section,div.prose,div.clamp):nth-of-type(odd) { background: #E2E6EC; box-shadow: 0 0 0 100vmax #E2E6EC; clip-path: inset(0 -100vmax); padding-top: 1.2rem; padding-bottom: 1.2rem; }
 main h2:not(footer h2) { color: #0A3161; text-decoration: none; border-bottom: 5px solid #B31942; padding-bottom: .3rem; width: fit-content; }
 main h3 { color: #0A3161; }
-main :is([class*="text-navy-400"], [class*="text-navy-500"]) { color: #3B4A5E; }
+main :is([class*="text-navy-400"], [class*="text-navy-500"]):not([data-bandeau] *) { color: #3B4A5E; }
 main :is(button[type="submit"], :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"],[class~="bg-navy-900"])) { background: #B31942; color: #FFFFFF; border-color: #B31942; }
 main :is(button[type="submit"], :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"])):hover { background: #B31942; }
 main :is(.prose a, p > a, li > a):not([class*="bg-"], footer *, [class*="bg-navy-8"] *, [class*="bg-navy-9"] *, [class*="bg-accent-8"] *, [class*="bg-accent-9"] *) { color: #0A3161; text-decoration: underline; text-decoration-color: #B31942; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 /* liens du bandeau : blancs (la règle des liens soulignés du contenu les rendait bleus sur le bandeau) */
-main > div.max-w-6xl > header:has(h1) :is(.prose a, p > a, li > a):not([class*="bg-"]) { color: #fff; }
+main [data-bandeau] :is(.prose a, p > a, li > a, nav a):not([class*="bg-"]) { color: #fff; }
 main .bg-accent-50 { background: #F0F3F6; border-left: 6px solid #B31942; }
 main table thead th { color: #0A3161; border-bottom: 3px solid #B31942; }
 main table tbody tr:first-child > * { border-top: 4px solid #FFFFFF; }
@@ -160,3 +161,7 @@ footer { background: #061A33; border-top: 6px solid #B31942; }
 footer, footer *:not(svg, svg *) { color: #E5E7EB; border-color: rgba(255,255,255,.18); }
 footer [class*="bg-"]:not(footer) { background: transparent; }
 footer a { text-decoration-color: #B31942; }
+/* Repli « sources » : le triangle pend dans la marge, le titre reste sur le bord du logo (même grille). */
+main details > summary:has(> h2) { list-style-position: outside; }
+/* Section teintée en tête du contenu (À propos, méthode) : elle couvre la marge haute du conteneur, collée au bandeau. */
+main > div.max-w-6xl > :is(section,div.prose,div.clamp):nth-of-type(odd):first-child { clip-path: inset(-0.6rem -100vmax 0 -100vmax); }
