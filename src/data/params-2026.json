@@ -35,10 +35,12 @@
   "application": 250, "annual": 575, "lateRenewal": 75,
   "ceHours": 30, "ceEthics": 2, "ceYears": 2,
   "experience": {"standard": 6000, "apprenticeship": 4000},
+  "windows_retrieved_at": "2026-12-10",
   "windows": [
    {"id": "2026-10", "test": "October 29 to November 5, 2026", "opens": "2026-06-02", "earlyClose": "2026-09-01", "standardClose": "2026-10-06", "lateClose": "2026-10-13", "eduDeadline": "2026-10-06"},
-   {"id": "2027-03", "test": "March 16 to 23, 2027", "opens": "2026-10-21", "eduDeadline": "2027-02-23"},
-   {"id": "2027-07", "test": "July 13 to 20, 2027", "opens": "2027-02-17", "eduDeadline": "2027-06-22"}
+   {"id": "2027-03", "test": "March 16 to 23, 2027", "opens": "2026-10-21", "earlyClose": "2027-01-19", "standardClose": "2027-02-23", "lateClose": "2027-03-02", "eduDeadline": "2027-02-23"},
+   {"id": "2027-07", "test": "July 13 to 20, 2027", "opens": "2027-02-17", "eduDeadline": "2027-06-22"},
+   {"id": "2027-10", "test": "October 25 to November 1, 2027", "opens": "2027-06-02", "eduDeadline": "2027-10-05"}
   ],
   "sessions": [
    {"w": "2023-03", "all": [3527, 2300], "first": [2742, 1885], "repeat": [785, 415]},
@@ -72,14 +74,15 @@
   "y2027": {"from": "2027-01-04", "application": [145, 195], "p1": [355, 475], "p2": [325, 435], "p3": [325, 435]},
   "eligibilityYears": 3
  },
- "frm": {"enrollment": 400, "early": 600, "standard": 800, "parts": 2,
+ "frm": {"enrollment": 400, "early": 600, "standard": 800, "parts": 2, "retrieved_at": "2026-12-10",
   "sessions": [
-   {"id": "2027-05", "p1": "May 8-13, 2027", "p2": "May 15-17, 2027", "early": "December 1", "standard": "February 1"},
-   {"id": "2027-08", "p1": "August 13-14, 2027 (morning)", "p2": "August 13-14, 2027 (afternoon)", "early": "March 1", "standard": "May 1"},
-   {"id": "2027-11", "p1": "November 13-18, 2027", "p2": "November 20-22, 2027", "early": "May 1", "standard": "August 1"}
+   {"id": "2027-05", "p1": "May 8-13, 2027", "p2": "May 15-17, 2027", "earlyClose": "January 31", "standardOpens": "February 1"},
+   {"id": "2027-08", "p1": "August 13-14, 2027 (morning)", "p2": "August 13-14, 2027 (afternoon)", "earlyOpens": "March 1", "standardOpens": "May 1"},
+   {"id": "2027-11", "p1": "November 13-18, 2027", "p2": "November 20-22, 2027", "earlyOpens": "May 1", "standardOpens": "August 1"}
   ]},
  "sources": {
   "cfa_pricing": {"url": "https://www.cfainstitute.org/about/press-room/2024/pricing-changes-for-cfa-program", "label": {"en": "CFA Institute, pricing changes for the CFA® Program (press release, 18 December 2024)"}},
+  "cfa_dates_fees": {"url": "https://www.cfainstitute.org/programs/cfa-program/dates-fees", "label": {"en": "CFA Institute, CFA® Program dates and fees"}},
   "cfa_program": {"url": "https://www.cfainstitute.org/programs/cfa-program", "label": {"en": "CFA Institute, CFA® Program overview (cost of the three levels)"}},
   "cfa_results": {"url": "https://www.cfainstitute.org/sites/default/files/docs/programs/cfa-program/candidate-resources/1963-current-candidate-examination-results_0.pdf", "label": {"en": "CFA Institute, CFA® exam results 1963-2026 (PDF)"}},
   "cfa_policies": {"url": "https://www.cfainstitute.org/programs/cfa-program/policies", "label": {"en": "CFA Institute, CFA® Program policies (attempts and retakes)"}},
